@@ -1,0 +1,298 @@
+@import "tailwindcss";
+
+:root {
+  --background: #0b1220;
+  --foreground: #f4efe4;
+  --muted: #c9c0ae;
+  --table: #123028;
+  --card: #f7f1e4;
+  --card-ink: #1c2430;
+  --gold: #d4b06a;
+  --gold-soft: #e8d5a3;
+  --bar-left: #3d8b7a;
+  --bar-right: #c4784a;
+  --shadow: 0 18px 40px rgba(0, 0, 0, 0.38);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-noto-sans-kr);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--foreground);
+  font-family: var(--font-noto-sans-kr), "Apple SD Gothic Neo", "Malgun Gothic",
+    "Noto Sans KR", sans-serif;
+  background:
+    radial-gradient(1200px 700px at 50% -10%, #1c3d4a 0%, transparent 55%),
+    radial-gradient(900px 600px at 80% 110%, #1a2a22 0%, transparent 50%),
+    linear-gradient(180deg, #0d1628 0%, #0b1220 45%, #081018 100%);
+}
+
+.mbti-app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  color: var(--foreground);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% 0%, rgba(36, 84, 72, 0.35), transparent 60%),
+    linear-gradient(180deg, rgba(10, 28, 24, 0.2), transparent 40%);
+}
+
+.mbti-app > div {
+  background: transparent !important;
+  color: inherit !important;
+  min-height: 100dvh;
+}
+
+.mbti-app h1,
+.mbti-app h2,
+.mbti-app .result-type-name {
+  color: var(--gold-soft);
+}
+
+.mbti-app p,
+.mbti-app li,
+.mbti-app span,
+.mbti-app header p {
+  color: inherit;
+}
+
+.mbti-app .text-zinc-500,
+.mbti-app .text-zinc-600,
+.mbti-app .text-zinc-700,
+.mbti-app .text-indigo-600 {
+  color: var(--muted) !important;
+}
+
+.mbti-app .text-zinc-800,
+.mbti-app .text-zinc-900 {
+  color: var(--foreground) !important;
+}
+
+.mbti-app button[type="button"] {
+  touch-action: manipulation;
+}
+
+.quiz-deck {
+  width: 100%;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, #c9a45a, var(--gold-soft)) !important;
+}
+
+.card-stack {
+  position: relative;
+  width: min(100%, 22.5rem);
+  height: min(68dvh, 32rem);
+  min-height: 26rem;
+  perspective: 1400px;
+  transform-style: preserve-3d;
+  margin-inline: auto;
+}
+
+.quiz-card {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform-origin: center center;
+  transform:
+    translate3d(calc(var(--depth, 0) * 7px), calc(var(--depth, 0) * 10px), calc(var(--depth, 0) * -12px))
+    rotate(calc(var(--depth, 0) * 1.4deg))
+    scale(calc(1 - var(--depth, 0) * 0.025));
+  transition:
+    transform 0.56s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.56s ease;
+}
+
+.quiz-card.is-top {
+  transform: none;
+}
+
+.quiz-card.is-leaving,
+.quiz-card.is-top.is-leaving {
+  pointer-events: none;
+  opacity: 0;
+  transform: translate3d(118%, -12%, 0) rotate(16deg);
+}
+
+.quiz-card-inner {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform: rotateY(0deg);
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.quiz-card-inner.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.quiz-card-face,
+.quiz-card-back {
+  position: absolute;
+  inset: 0;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  overflow: hidden;
+  border-radius: 1.15rem;
+  box-shadow: var(--shadow);
+}
+
+.quiz-card-back {
+  transform: rotateY(0deg);
+}
+
+.quiz-card-back {
+  color: #f6efe0 !important;
+  background:
+    radial-gradient(circle at 20% 15%, rgba(232, 213, 163, 0.18), transparent 36%),
+    linear-gradient(160deg, #1d4a40 0%, #12352e 48%, #0d2420 100%) !important;
+  border: 1px solid rgba(212, 176, 106, 0.35) !important;
+}
+
+.quiz-card-face {
+  color: var(--card-ink);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 28%),
+    linear-gradient(145deg, #fffaf0 0%, var(--card) 55%, #efe4cc 100%) !important;
+  border: 1px solid rgba(212, 176, 106, 0.45) !important;
+  transform: rotateY(180deg);
+}
+
+.quiz-card-face h2,
+.quiz-card-face .text-zinc-900,
+.quiz-card-face .text-zinc-800 {
+  color: var(--card-ink) !important;
+}
+
+.quiz-card-face .text-indigo-600 {
+  color: #8a6230 !important;
+}
+
+.quiz-card-face button {
+  color: var(--card-ink) !important;
+  background: rgba(255, 255, 255, 0.62) !important;
+  border-color: rgba(138, 98, 48, 0.22) !important;
+}
+
+.quiz-card-back p,
+.quiz-card-back .text-indigo-100\/80 {
+  color: #f3e6c4 !important;
+}
+
+.result-view {
+  width: min(100%, 28rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  margin-inline: auto;
+  padding: 1.4rem 1.2rem 1.5rem;
+  border-radius: 1.25rem;
+  background: rgba(12, 22, 28, 0.72);
+  border: 1px solid rgba(212, 176, 106, 0.28);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+}
+
+.result-type {
+  margin: 0;
+  text-align: center;
+  font-size: clamp(2.4rem, 10vw, 3.4rem);
+  font-weight: 800;
+  letter-spacing: 0.18em;
+  color: var(--gold-soft) !important;
+  text-shadow: 0 0 24px rgba(212, 176, 106, 0.28);
+}
+
+.axis-row {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.05) !important;
+  box-shadow: inset 0 0 0 1px rgba(212, 176, 106, 0.18);
+}
+
+.axis-bar {
+  display: flex;
+  width: 100%;
+  height: 0.85rem;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1) !important;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+.axis-bar-left,
+.axis-bar-right {
+  height: 100%;
+  min-width: 0;
+  transition: width 0.45s ease;
+}
+
+.axis-bar-left {
+  background: linear-gradient(90deg, #2f6f64, var(--bar-left)) !important;
+}
+
+.axis-bar-right {
+  background: linear-gradient(90deg, var(--bar-right), #a85a38) !important;
+}
+
+.mbti-app .result-restart,
+.mbti-app section > button[type="button"] {
+  background: linear-gradient(180deg, #e0c27a, #c9a45a) !important;
+  color: #1c2430 !important;
+}
+
+@media (max-width: 640px) {
+  .mbti-app {
+    padding: 0;
+  }
+
+  .card-stack {
+    width: min(100%, 20.5rem);
+    height: min(62dvh, 28rem);
+    min-height: 24rem;
+  }
+
+  .quiz-card-face,
+  .quiz-card-back {
+    border-radius: 1rem;
+  }
+
+  .result-view {
+    width: 100%;
+    padding: 1.15rem 1rem 1.25rem;
+  }
+
+  .axis-bar {
+    height: 0.75rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .quiz-card,
+  .quiz-card-inner,
+  .axis-bar-left,
+  .axis-bar-right,
+  .progress-fill {
+    transition: none;
+  }
+}
