@@ -83,16 +83,16 @@ export default function CardDeck({ questions, onComplete }: CardDeckProps) {
   }
 
   return (
-    <div className="quiz-deck mx-auto flex w-full max-w-md flex-col items-center gap-5 px-4 py-2">
-      <div className="flex w-full items-center justify-between gap-3 text-sm text-zinc-600">
-        <p className="text-base font-semibold text-zinc-800" aria-live="polite">
+    <div className="quiz-deck mx-auto flex w-full max-w-md flex-col items-center gap-5">
+      <div className="progress-meta w-full">
+        <p className="progress-count" aria-live="polite">
           {progressLabel}
         </p>
         <p>남은 카드 {remaining}장</p>
       </div>
 
       <div
-        className="h-1.5 w-full overflow-hidden rounded-full bg-zinc-200"
+        className="progress-track"
         role="progressbar"
         aria-valuemin={0}
         aria-valuemax={total}
@@ -100,7 +100,7 @@ export default function CardDeck({ questions, onComplete }: CardDeckProps) {
         aria-label="퀴즈 진행률"
       >
         <div
-          className="progress-fill h-full rounded-full bg-indigo-600 transition-[width] duration-300"
+          className="progress-fill"
           style={{ width: `${total === 0 ? 0 : (index / total) * 100}%` }}
         />
       </div>
@@ -139,34 +139,29 @@ export default function CardDeck({ questions, onComplete }: CardDeckProps) {
                   .filter(Boolean)
                   .join(' ')}
               >
-                <div className="quiz-card-back absolute inset-0 flex flex-col items-center justify-center overflow-hidden rounded-3xl border border-indigo-200/40 shadow-xl">
-                  <div
-                    className="absolute inset-3 rounded-2xl border border-white/20"
-                    aria-hidden
-                  />
-                  <p className="text-xs tracking-[0.35em] text-indigo-100/80">MBTI</p>
-                  <p className="mt-3 text-2xl font-semibold">성향 카드</p>
-                  <p className="mt-2 text-sm text-indigo-100/80">카드를 뒤집어 답해 주세요</p>
+                <div className="quiz-card-back">
+                  <div className="quiz-card-back-frame" aria-hidden />
+                  <p className="quiz-card-back-kicker">MBTI</p>
+                  <p className="quiz-card-back-title">성향 카드</p>
+                  <p className="quiz-card-back-copy">카드를 뒤집어 답해 주세요</p>
                 </div>
 
-                <div className="quiz-card-face absolute inset-0 flex flex-col overflow-hidden rounded-3xl border border-zinc-200 bg-white shadow-xl">
-                  <div className="flex items-center justify-between px-5 pt-5 text-xs font-medium text-indigo-600">
+                <div className="quiz-card-face">
+                  <div className="quiz-card-face-meta">
                     <span>{axisLabel(question.axis)}</span>
                     <span>
                       {cardIndex + 1} / {total}
                     </span>
                   </div>
-                  <h2 className="px-5 pt-3 text-lg font-semibold leading-7 text-zinc-900 sm:text-xl">
-                    {question.prompt}
-                  </h2>
-                  <div className="mt-4 flex flex-1 flex-col gap-2.5 overflow-y-auto px-4 pb-5">
+                  <h2>{question.prompt}</h2>
+                  <div className="choice-list">
                     {question.choices.map((choice) => (
                       <button
                         key={choice.id}
                         type="button"
                         disabled={!isTop || phase !== 'revealed' || busy}
                         onClick={() => handleChoice(choice.id)}
-                        className="min-h-12 w-full rounded-2xl border border-zinc-200 bg-zinc-50 px-4 py-3 text-left text-[15px] leading-6 text-zinc-800 transition hover:border-indigo-300 hover:bg-indigo-50 disabled:cursor-default"
+                        className="choice-btn"
                         style={{ touchAction: 'manipulation' }}
                       >
                         {choice.label}
@@ -180,9 +175,7 @@ export default function CardDeck({ questions, onComplete }: CardDeckProps) {
         })}
       </div>
 
-      <p className="text-center text-xs text-zinc-500">
-        보기를 고르면 카드가 날아가고 다음 장이 뒤집힙니다
-      </p>
+      <p className="choice-hint">보기를 고르면 카드가 넘어가고 다음 장이 열립니다</p>
       <span className="sr-only">{answers.length}문항 응답 완료</span>
     </div>
   )
